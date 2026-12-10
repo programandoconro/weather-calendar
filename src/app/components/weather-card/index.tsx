@@ -68,8 +68,12 @@ export default function WeatherCard({ forecast, label }: Props) {
 
       <div className={styles.description}>
         <div className={styles.popup} role="dialog">
-          <span>Feels like {feelsLike}°C</span>
-          <br />
+          {feelsLike !== undefined && (
+            <>
+              <span>Feels like {feelsLike}°C</span>
+              <br />
+            </>
+          )}
           <span>Humidity {humidity}%</span>
         </div>
         <Temperature temperature={temp} />

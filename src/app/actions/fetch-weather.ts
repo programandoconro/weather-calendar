@@ -12,7 +12,7 @@ import { logError } from "./log-error";
 
 async function noCacheFetch<T>(
   url: string,
-  method: "PUT" | "GET" | "POST"
+  method: "PUT" | "GET" | "POST",
 ): Promise<T> {
   noStore();
   try {
@@ -44,10 +44,10 @@ const getQuery = (props: Pick<LocationState, "location">) => {
 };
 
 export async function fetchWeatherForecast(
-  props: Pick<LocationState, "location">
+  props: Pick<LocationState, "location">,
 ): Promise<WeatherForecast[] | undefined> {
   const { query } = getQuery(props);
-  const URL = `http://api.openweathermap.org/data/2.5/forecast?${query}`;
+  const URL = `https://api.openweathermap.org/data/2.5/forecast?${query}`;
 
   const data = await noCacheFetch<{ list: WeatherForecast }>(URL, "GET");
 
@@ -59,7 +59,7 @@ export async function fetchWeatherForecast(
 
   try {
     const validatedResponse: WeatherForecast = weatherForecastSchema.parse(
-      data?.list
+      data?.list,
     );
     return groupByDay(validatedResponse);
   } catch (e) {
@@ -70,17 +70,12 @@ export async function fetchWeatherForecast(
 }
 
 export async function fetchCurrentWeather(
-  props: Pick<LocationState, "location">
+  props: Pick<LocationState, "location">,
 ): Promise<CurrentWeather | undefined> {
   const { query } = getQuery(props);
-  const URL = `http://api.openweathermap.org/data/2.5/weather?${query}`;
+  const URL = `https://api.openweathermap.org/data/2.5/weather?${query}`;
 
   const response = await noCacheFetch<CurrentWeather>(URL, "GET");
-  if (!response.main.temp) {
-    const error = new Error("Failed to fetch current weather");
-    logError(error);
-    return;
-  }
 
   try {
     const validatedResponse = currentWeatherSchema.parse(response);
