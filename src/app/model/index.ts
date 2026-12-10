@@ -7,7 +7,7 @@ export const weatherForecastSchema = z.array(
     dt_txt: z.string(),
     main: z.object({
       temp: z.number(),
-      feels_like: z.number(),
+      feels_like: z.number().optional(),
       humidity: z.number(),
     }),
     weather: z.array(
@@ -15,16 +15,16 @@ export const weatherForecastSchema = z.array(
         main: z.string(),
         description: z.string(),
         icon: z.string(),
-      })
+      }),
     ),
     wind: z.object({
       speed: z.number(),
       deg: z.number(),
       gust: z.number().optional(),
     }),
-    rain: z.object({ "3h": z.number() }).optional(),
+    rain: z.object({ "3h": z.number().optional() }).optional(),
     pop: z.number().optional(),
-  })
+  }),
 );
 
 export type CurrentWeather = z.infer<typeof currentWeatherSchema>;
@@ -34,11 +34,11 @@ export const currentWeatherSchema = z.object({
       main: z.string(),
       description: z.string(),
       icon: z.string(),
-    })
+    }),
   ),
   main: z.object({
     temp: z.number(),
-    feels_like: z.number(),
+    feels_like: z.number().optional(),
     humidity: z.number(),
   }),
   wind: z.object({
@@ -46,7 +46,7 @@ export const currentWeatherSchema = z.object({
     deg: z.number(),
     gust: z.number().optional(),
   }),
-  rain: z.object({ "1h": z.number() }).optional(),
+  rain: z.object({ "1h": z.number().optional() }).optional(),
 });
 
 export type Forecast = {
@@ -58,7 +58,7 @@ export type Forecast = {
   windGust?: number;
   description: string;
   main: string;
-  feelsLike: number;
+  feelsLike?: number;
   humidity: number;
   rain?: number;
   pop?: number;
