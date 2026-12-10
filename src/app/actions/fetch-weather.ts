@@ -47,7 +47,7 @@ export async function fetchWeatherForecast(
   props: Pick<LocationState, "location">,
 ): Promise<WeatherForecast[] | undefined> {
   const { query } = getQuery(props);
-  const URL = `http://api.openweathermap.org/data/2.5/forecast?${query}`;
+  const URL = `https://api.openweathermap.org/data/2.5/forecast?${query}`;
 
   const data = await noCacheFetch<{ list: WeatherForecast }>(URL, "GET");
 
@@ -73,7 +73,7 @@ export async function fetchCurrentWeather(
   props: Pick<LocationState, "location">,
 ): Promise<CurrentWeather | undefined> {
   const { query } = getQuery(props);
-  const URL = `http://api.openweathermap.org/data/2.5/weather?${query}`;
+  const URL = `https://api.openweathermap.org/data/2.5/weather?${query}`;
 
   const response = await noCacheFetch<CurrentWeather>(URL, "GET");
 
