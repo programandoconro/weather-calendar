@@ -2,7 +2,7 @@
 
 ### App: https://weather-calendar-plum.vercel.app/
 
-### A NextJS 14 app with vercel deployment, and weather forecasts from [openweathermap.org](openweathermap.org) API
+### A NextJS 14 app with vercel deployment, and weather forecasts from [openweatherapi](https://openweathermap.org) API
 
 ### **_It gets current weather and 5 days weather forecast with 3 hours interval_**
 
